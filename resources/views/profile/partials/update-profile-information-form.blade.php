@@ -16,7 +16,7 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="space-y-6">
+    <form method="post" action="{{ route('profile.update') }}" class="space-y-6" enctype="multipart/form-data">
         @csrf
         @method('patch')
 
@@ -94,8 +94,39 @@
             @endif
         </div>
 
+        <!-- Profile Photo Field -->
+        <div class="space-y-2">
+            <x-input-label for="profile_photo" :value="__('Profile Photo')" class="text-sm font-medium text-gray-700" />
+
+            @if (Auth::user()->profile_photo)
+                <div class="mb-3 flex items-center space-x-4">
+                    <img
+                        src="{{ asset('storage/' . Auth::user()->profile_photo) }}"
+                        alt="Current Profile Photo"
+                        class="w-16 h-16 rounded-full object-cover border-2 border-gray-200"
+                    >
+                    <span class="text-sm text-gray-600">{{ __('Current photo') }}</span>
+                </div>
+            @endif
+
+            <input
+                id="profile_photo"
+                type="file"
+                name="profile_photo"
+                accept="image/*"
+                class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4
+                       file:rounded-md file:border-0 file:text-sm file:font-medium
+                       file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100
+                       file:cursor-pointer cursor-pointer border border-gray-300 rounded-md
+                       focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+                       transition-colors duration-200"
+            />
+            <p class="text-xs text-gray-500 mt-1">{{ __('JPG, PNG or GIF (Max: 2MB)') }}</p>
+            <x-input-error class="mt-2" :messages="$errors->get('profile_photo')" />
+        </div>
+
         <!-- Submit Button and Status -->
-        <div class="flex items-center justify-between pt-4">
+        <div class="flex items-center justify-between pt-4 border-t border-gray-200">
             <x-primary-button class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent
                                    rounded-md font-semibold text-xs text-white uppercase tracking-widest
                                    hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-900

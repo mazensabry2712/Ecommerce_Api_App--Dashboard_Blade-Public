@@ -28,5 +28,6 @@ class DatabaseSeeder extends Seeder
         // باقي السييدرز
         $this->call(BrandSeeder::class);
         $this->call(RoleSeeder::class);
+        $this->call(ProductSeeder::class);
     }
 }

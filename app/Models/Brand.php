@@ -10,7 +10,7 @@ class Brand extends Model
     use HasFactory;
 
     /**
-     * The attributes that are mass assignable.
+     * الأعمدة اللي ينفع نعمل لها mass assignment
      */
     protected $fillable = [
         'name',
@@ -20,11 +20,17 @@ class Brand extends Model
     ];
 
     /**
-     * The attributes that should be cast.
+     * الـ casts
      */
     protected $casts = [
-        'status' => 'string',
+        'status' => 'boolean', // لو عايزها 0/1
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
+
+   
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
 }

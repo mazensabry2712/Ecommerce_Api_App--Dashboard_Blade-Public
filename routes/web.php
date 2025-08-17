@@ -3,6 +3,7 @@
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Models\Permission;
+use App\Http\Controllers\Dashboard\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Dashboard\BrandController;
 use App\Http\Controllers\Dashboard\DashboardController;
@@ -13,22 +14,20 @@ Route::get('/', function () {
 
 Route::controller(DashboardController::class)->group(function () {
 
-   Route::any('/admin-login', 'admin_login')->name('admin.login');
+    Route::any('/admin-login', 'admin_login')->name('admin.login');
     Route::any('/admin-forget-password', 'admin_forget_password')->name('admin.forget.password');
     Route::get('/admin-reset-password/{id}', 'admin_reset_password')->name('admin.reset.password');
     Route::any('/admin-update-password', 'admin_update_password')->name('admin.forget.update');
+});
 
-
-    });
-
- Route::get('/', function () {
-     return view('dashboard');
- })->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
 
 
-        //  Brands
-Route::middleware(['auth', 'verified','role:admin'])->group(function () {
+//  Brands
+Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
     Route::get('/brands', [BrandController::class, 'index'])->name('brands.index');
     Route::get('/brands/create', [BrandController::class, 'create'])->name('brands.create');
     Route::post('/brands', [BrandController::class, 'store'])->name('brands.store');
@@ -36,6 +35,19 @@ Route::middleware(['auth', 'verified','role:admin'])->group(function () {
     Route::get('/brands/{brand}/edit', [BrandController::class, 'edit'])->name('brands.edit');
     Route::put('/brands/{brand}', [BrandController::class, 'update'])->name('brands.update');
     Route::delete('/brands/{brand}', [BrandController::class, 'destroy'])->name('brands.destroy');
+});
+//  Products
+Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+    Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+    Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
+    Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
+    Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+
+    Route::get('brands/{brand}/products', [ProductController::class, 'getByBrand'])->name('products.by-brand');
+    Route::patch('products/{product}/toggle', [ProductController::class, 'toggleAvailability'])->name('products.toggle');
 });
 
 
@@ -49,4 +61,4 @@ Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
